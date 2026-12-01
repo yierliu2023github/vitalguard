@@ -243,12 +243,17 @@ def boot_and_prepare(tag):
     g.sock.sendall(b"\r\n")
     g.pump(5.0)
     assert wait_pipeline_up(g), "pipeline did not come up"
-    g.pump(15.0)  # streaming, far past any warm-up guard
-    seg = g.run_cmd(f"tail -2 {DSPLOG}", 30)
-    assert b"cond=0x0" in seg, "not streaming clean"
+    # Capture segment offsets HERE, before the 15 s settle pump: the
+    # dsp log already holds the early vitals anchors (t=5/10/15/20s)
+    # that bracket the first injection's fault wall. Taking the
+    # offsets after the pump dropped them, so onset_signal() returned
+    # None for run #1 and the spotcheck print crashed (2026-12-01).
     offs = {tag_: g.fsize(path) for tag_, path in
             (("audit", AUDIT), ("gen", GENLOG), ("dsp", DSPLOG),
              ("sup", SUPOUT))}
+    g.pump(15.0)  # streaming, far past any warm-up guard
+    seg = g.run_cmd(f"tail -2 {DSPLOG}", 30)
+    assert b"cond=0x0" in seg, "not streaming clean"
     return g, offs
 
 

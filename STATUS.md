@@ -1,7 +1,7 @@
 # VitalGuard — STATUS
 
-*Last updated: 2026-11-28 (periodic check; see "Periodic check
-2026-11-28" below). Public repo:
+*Last updated: 2026-12-01 (periodic check; see "Periodic check
+2026-12-01" below). Public repo:
 https://github.com/yierliu2023github/vitalguard (created and pushed
 2026-11-25; local `main` tracks `origin/main`).*
 
@@ -429,6 +429,67 @@ guest evidence `logs/hrfix-*` alongside it (driver `hrfix_test.py`).
   grep confirms no contradictory statement remains. The ≤ 8 s
   HR_LOW claim in design.md may be quoted again — as fixed, with
   the numbers above.
+
+## Periodic check 2026-12-01 — all green, one harness fix
+
+Second run of the periodic check (every ~3 days until the deadline).
+
+- **GitHub**: local `main` == `origin/main` (`21a1e4e`); repo still
+  PUBLIC, 0 stars / 0 forks / 0 issues, no new activity since the
+  2026-11-28 push.
+- **Devpost** (verified in the owner's signed-in browser): still
+  "Project submitted", 5/5 steps, "15 more days to submit";
+  deadline Dec 15, 2026 14:00 EST. The Codelab URL field is still
+  filled with
+  `https://github.com/yierliu2023github/vitalguard/blob/main/docs/codelab.md`
+  — no edit needed. No organizer/judge notifications, comments, or
+  likes (notification tray empty; only the author's own Nov 25
+  "started this project" update).
+- **YouTube**: demo video still public and playable
+  (`xsWSZhib14E`, 2:11, 3 views, 0 likes).
+- **Environment**: SDP 8.0 baseline intact, `gh auth status` OK as
+  yierliu2023github. Root filesystem had been reset again (QEMU
+  gone); recovered per the runbook — `apt-get update` first (the
+  package lists were stale: "Unable to locate package"), then
+  `qemu-system-x86` 8.2.2 reinstalled. `/root/.qnx` absent again,
+  `~/.qnx/license/` intact, `qcc` works — no recovery needed.
+- **Host**: `make` clean rebuild, zero warnings; `make test`
+  ALL PASSED (dsp/alarm/ipc/supervisor).
+- **QNX**: `make -f Makefile.qnx` clean rebuild (after sourcing
+  `qnxsdp-env.sh`), zero warnings, 6 QNX ELF binaries. Image
+  rebuilt with `mkqnximage --clean`.
+- **Guest smoke** (`warmup_test.py`, two boots): all 16 checks true
+  — autostart, streaming, `kill dsp` → supervisor restart with no
+  spurious alarm in the 20 s rejoin window, `vfib 10` raised and
+  cleared exactly 10.0 s apart, cold boot with no alarm.
+- **Latency spot check** (anchor-interpolation method, TCG):
+  VFib n=4 median **1810 ms**, max 2169 ms (budget ≤ 4 s);
+  brady n=4 median **7628 ms**, max 7905 ms (budget ≤ 8 s).
+  Both track the 2026-11-25 campaign (1664/2298 and 7269/7693)
+  and the 2026-11-28 spot check (1767/2014 and 7242/7353) — no
+  drift beyond TCG noise (brady max 7905 is the closest to its
+  budget so far, still inside).
+- **Fix this round**: the spotcheck's first attempt crashed in the
+  print loop — `KeyError: 'anchor_span_ms'` for VFib run #1, whose
+  fault wall (32020 ms) preceded the first retained vitals anchor
+  (32878 ms). Root cause: `boot_and_prepare` in
+  `latency_test.py` captured the segment offsets *after* the 15 s
+  settle pump, so `dump_segments` dropped the early anchors
+  (t=5/10/15/20 s) that would have bracketed the first injection
+  — a timing race (the 11-28 run happened to land after the first
+  retained anchor). Fix: capture offsets right after
+  `wait_pipeline_up`, before the pump; plus defensive
+  no-anchor handling in the print loops of
+  `spotcheck_2026-11-28.py` and `analyze_latency.py` (print
+  "NO ANCHOR" instead of crashing). Re-ran the spotcheck to prove
+  it: full n=4/n=4, all PASS (numbers above). The first attempt's
+  7 analyzable runs agreed (VFib median 1874/max 1878, brady
+  median 6837/max 6927). No production code changed; no submitted
+  numbers or text changed.
+- Evidence: `~/workspace/qnx/custom-image/logs/periodic-2026-12-01-*`
+  (image build, warmup, both spotcheck attempts + `latency-s-*`
+  segments); run log
+  `~/workspace/goals/5/hidden_files/qnx/periodic-check-log.md`.
 
 ## Periodic check 2026-11-28 — all green, one harness fix
 

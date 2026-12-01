@@ -144,6 +144,10 @@ if __name__ == "__main__":
     with open(os.path.join(OUT, "latency-stats.json"), "w") as f:
         json.dump({"stats": result, "rows": all_rows}, f, indent=1)
     for row in all_rows:
+        if row['onset_ms'] is None:
+            print(f"{row['set']:>9} #{row['run']:<2} NO ANCHOR "
+                  f"(fault wall precedes first vitals anchor)")
+            continue
         print(f"{row['set']:>9} #{row['run']:<2} onset={row['onset_ms']} "
               f"raise={row['t_raise_ms']} lat={row['latency_ms']} "
               f"span={row['anchor_span_ms']} "
