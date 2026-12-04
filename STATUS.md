@@ -430,6 +430,52 @@ guest evidence `logs/hrfix-*` alongside it (driver `hrfix_test.py`).
   HR_LOW claim in design.md may be quoted again — as fixed, with
   the numbers above.
 
+## Periodic check 2026-12-04 — all green, no changes
+
+Third run of the periodic check (every ~3 days until the deadline).
+
+- **GitHub**: local `main` == `origin/main` (`09792db`); repo still
+  PUBLIC, 0 stars / 0 forks / 0 issues, no new activity since the
+  2026-12-01 push.
+- **Devpost** (verified in the owner's signed-in browser): still
+  "SUBMITTED TO QNX Global Hackathon", 5/5 steps, "12 more days to
+  submit"; deadline Dec 15, 2026 14:00 EST. The Codelab URL field
+  is still filled with
+  `https://github.com/yierliu2023github/vitalguard/blob/main/docs/codelab.md`
+  — no edit needed. No organizer/judge notifications, comments,
+  or likes (0/0; only the author's own Nov 25 "started this
+  project" update).
+- **YouTube**: demo video still public and playable
+  (`xsWSZhib14E`, "VitalGuard — Patient Monitor Alarms on QNX 8.0 |
+  Hackathon Demo").
+- **Environment**: SDP 8.0 baseline intact, `gh auth status` OK as
+  yierliu2023github. Root filesystem had been reset again (QEMU
+  gone); recovered per the runbook — `apt-get update` first (one
+  mirror failed, old index used), then `qemu-system-x86` 8.2.2
+  reinstalled (note: the binary is `qemu-system-x86_64`, not
+  `qemu-system-x86`). `/root/.qnx` absent again, `~/.qnx/license/`
+  intact, `qcc` works — no recovery needed.
+- **Host**: `make` clean rebuild, zero warnings; `make test`
+  ALL PASSED (dsp/alarm/ipc/supervisor).
+- **QNX**: `make -f Makefile.qnx` clean rebuild (after sourcing
+  `qnxsdp-env.sh`), zero warnings, 6 QNX ELF binaries. Image
+  rebuilt with `mkqnximage --clean`.
+- **Guest smoke** (`warmup_test.py`, two boots): all 16 checks true
+  — autostart, streaming, `kill dsp` → supervisor restart with no
+  spurious alarm in the 20 s rejoin window, `vfib 10` raised and
+  cleared exactly 10.0 s apart, cold boot with no alarm.
+- **Latency spot check** (anchor-interpolation method, TCG):
+  VFib n=4 median **1913 ms**, max 2183 ms (budget ≤ 4 s);
+  brady n=4 median **7093 ms**, max 7382 ms (budget ≤ 8 s).
+  Both track the 2026-11-25 campaign (1664/2298 and 7269/7693)
+  and the 2026-12-01 spot check (1810/2169 and 7628/7905) — no
+  drift beyond TCG noise.
+- **Fix this round**: none — no code, doc, or submission change.
+- Evidence: `~/workspace/qnx/custom-image/logs/periodic-2026-12-04-*`
+  (image build, warmup, spot-check runs + `latency-s-*` segments);
+  run log
+  `~/workspace/goals/5/hidden_files/qnx/periodic-check-log.md`.
+
 ## Periodic check 2026-12-01 — all green, one harness fix
 
 Second run of the periodic check (every ~3 days until the deadline).
