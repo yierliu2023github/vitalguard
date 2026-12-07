@@ -1,7 +1,7 @@
 # VitalGuard — STATUS
 
-*Last updated: 2026-12-01 (periodic check; see "Periodic check
-2026-12-01" below). Public repo:
+*Last updated: 2026-12-07 (periodic check; see "Periodic check
+2026-12-07" below). Public repo:
 https://github.com/yierliu2023github/vitalguard (created and pushed
 2026-11-25; local `main` tracks `origin/main`).*
 
@@ -429,6 +429,51 @@ guest evidence `logs/hrfix-*` alongside it (driver `hrfix_test.py`).
   grep confirms no contradictory statement remains. The ≤ 8 s
   HR_LOW claim in design.md may be quoted again — as fixed, with
   the numbers above.
+
+## Periodic check 2026-12-07 — all green, no changes
+
+Fourth run of the periodic check (every ~3 days until the deadline).
+
+- **GitHub**: local `main` == `origin/main` (`e24bcf7`); repo still
+  PUBLIC, 0 stars / 0 forks / 0 issues, no new activity since the
+  2026-12-04 push.
+- **Devpost** (verified in the owner's signed-in browser): still
+  "SUBMITTED TO QNX Global Hackathon", 5/5 steps, "9 days to
+  submit"; deadline Dec 15, 2026 14:00 EST. The Codelab URL field
+  was re-checked in the edit form (read-only, nothing saved) and is
+  still filled with
+  `https://github.com/yierliu2023github/vitalguard/blob/main/docs/codelab.md`
+  — no edit needed. GitHub repo URL and YouTube demo URL in the
+  form also verified correct. No organizer/judge notifications,
+  comments, or likes (0/0; only the author's own Nov 25 "started
+  this project" update; notification tray empty).
+- **YouTube**: demo video still public and playable
+  (`xsWSZhib14E`, 2:11, 4 views, 0 likes; channel 18 subscribers).
+- **Environment**: SDP 8.0 baseline intact, QEMU 8.2.2 present
+  (no reinstall needed this run — root filesystem was NOT reset
+  this time), `gh auth status` OK as yierliu2023github.
+  `/root/.qnx` absent as before, `~/.qnx/license/` intact, `qcc`
+  works — no recovery needed.
+- **Host**: `make` clean rebuild, zero warnings; `make test`
+  ALL PASSED (dsp/alarm/ipc/supervisor; VFib 1499 ms, asystole
+  3799 ms, HR_LOW 6999 ms, HR_HIGH 5799 ms — unchanged).
+- **QNX**: `make -f Makefile.qnx` clean rebuild (after sourcing
+  `qnxsdp-env.sh`), zero warnings, 6 QNX ELF binaries. Image
+  rebuilt with `mkqnximage --clean`.
+- **Guest smoke** (`warmup_test.py`, two boots): all 16 checks true
+  — autostart, streaming, `kill dsp` → supervisor restart with no
+  spurious alarm in the 20 s rejoin window, `vfib 10` raised and
+  cleared exactly 9.9 s apart, cold boot with no alarm.
+- **Latency spot check** (anchor-interpolation method, TCG):
+  VFib n=4 median **1939 ms**, max 2143 ms (budget ≤ 4 s);
+  brady n=4 median **7149 ms**, max 7642 ms (budget ≤ 8 s).
+  Both track the 2026-11-25 campaign (1664/2298 and 7269/7693)
+  and the 2026-12-04 spot check (1913/2183 and 7093/7382) — no
+  drift beyond TCG noise.
+- **Fix this round**: none — no code, doc, or submission change.
+- Evidence: `~/workspace/qnx/custom-image/logs/periodic-2026-12-07-*`
+  (image build, warmup, spot-check runs); run log
+  `~/workspace/goals/5/hidden_files/qnx/periodic-check-log.md`.
 
 ## Periodic check 2026-12-04 — all green, no changes
 
