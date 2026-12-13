@@ -1008,7 +1008,7 @@ Each exercise uses only machinery you have already built.
   latch → ack → kill DSP → restart) and the raw serial log it was
   rendered from.
 - Devpost submission: https://devpost.com/software/vitalguard-hgapes
-  · Demo video: https://www.youtube.com/watch?v=xsWSZhib14E
+  · Demo video: https://www.youtube.com/watch?v=N8Ju81kLIM4
 
 *VitalGuard is a research/education prototype on synthetic signals.
 It is not a medical device and must never be used for patient care.*

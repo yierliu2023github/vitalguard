@@ -10,8 +10,8 @@ two bracketed links are filled in at submission time.*
 - **Also targeting:** Best use of QNX-specific Technologies ·
   Best Codelab / Tutorial (companion codelab, see below)
 - **Repository:** https://github.com/yierliu2023github/vitalguard
-- **Demo video:** https://www.youtube.com/watch?v=xsWSZhib14E
-  (2 min 11 s)
+- **Demo video:** https://www.youtube.com/watch?v=N8Ju81kLIM4
+  (1 min 32 s)
 - **License:** Apache-2.0
 
 ---
