@@ -163,7 +163,7 @@ cat /tmp/vitalguard/alarm_events.log    # the audit log
 cat /tmp/vitalguard/supervisor.status   # who is running, restart counts
 ```
 
-The [demo video](demo/vitalguard-demo.mp4) (2 min 11 s) is a single
+The [demo video](demo/vitalguard-demo.mp4) (1 min 32 s) is a single
 scripted session on this image: clean boot → autostart → VFib injection
 → latched HIGH alarm → acknowledge → `kill dsp` → supervised restart →
 streaming resumes. The raw serial-console log and the rendering script

@@ -1,7 +1,7 @@
 # VitalGuard — STATUS
 
-*Last updated: 2026-12-10 (periodic check; see "Periodic check
-2026-12-10" below). Public repo:
+*Last updated: 2026-12-13 (periodic check; see "Periodic check
+2026-12-13" below). Public repo:
 https://github.com/yierliu2023github/vitalguard (created and pushed
 2026-11-25; local `main` tracks `origin/main`).*
 
@@ -524,6 +524,85 @@ Fifth run of the periodic check (every ~3 days until the deadline).
 - **Fix this round**: none — no code, doc, or submission change.
 - Evidence: `~/workspace/qnx/custom-image/logs/periodic-2026-12-10-*`
   (warmup, spot-check runs); run log
+  `~/workspace/goals/5/hidden_files/qnx/periodic-check-log.md`.
+
+## Periodic check 2026-12-13 — green; brady TCG spot check borderline, no regression
+
+Sixth run of the periodic check (every ~3 days until the deadline);
+the last scheduled run before the Dec 15, 2026 14:00 EST deadline.
+
+- **GitHub**: `git fetch` at run start found local `main` ahead by
+  the depth-review commit `20d87f2` (demo v2); during the run the
+  remote advanced by that review's pushes — `4d88a24` (codelab/draft
+  demo links → `N8Ju81kLIM4`, draft duration corrected) and
+  `04b7756` (v2 `demo/vitalguard-demo.mp4` via web UI, 1,112,840
+  bytes; SHA-256 matches the local v2 file, ffprobe duration
+  92.0 s). Local `main` was re-synced to `origin/main` (`04b7756`)
+  before this run's commit — no force-push, no divergent history
+  kept. Repo still PUBLIC, 0 stars / 0 forks / 0 issues.
+- **Devpost** (verified read-only in the owner's signed-in browser;
+  nothing edited or saved): still "SUBMITTED TO QNX Global
+  Hackathon", 5/5 steps, "3 more days to submit" (deadline Dec 15
+  at 2:00pm EST). Demo video URL = `N8Ju81kLIM4`, GitHub repo URL
+  correct in both link fields, gallery = video + 5 images
+  (6 items). The Codelab URL field was re-checked in the edit form
+  (read-only) and is filled with
+  `https://github.com/yierliu2023github/vitalguard/blob/main/docs/codelab.md`
+  — no edit needed. No organizer/judge comments (0 comments; only
+  the author's own Nov 25 "started this project" update). The page
+  shows no notification tray/badge, so tray contents could not be
+  inspected; no visible notification signs.
+- **YouTube**: v2 demo `N8Ju81kLIM4` public and playable (1:32,
+  4 views, channel Jion White); the original `xsWSZhib14E` is still
+  public (2:11, 4 views).
+- **Environment**: root filesystem had been reset again (QEMU gone,
+  VM uptime 27 min at check time); recovered per the runbook —
+  `apt-get update` (slow mirror, 11m52s) then `qemu-system-x86`
+  8.2.2 reinstalled. SDP 8.0 baseline intact, `gh auth status` OK
+  as yierliu2023github, `/root/.qnx` absent as before,
+  `~/.qnx/license/` intact, `qcc` works — no licence recovery
+  needed. Image NOT rebuilt: no source change since the 2026-12-07
+  build, and the freshly cross-compiled `vitaldsp` is 66056 bytes,
+  matching the image (warmup `a_dsp_binary_matches_host` true).
+- **Host**: `make` clean rebuild, zero warnings; `make test`
+  ALL PASSED (VFib 1499 ms, asystole 3799 ms, HR_LOW 6999 ms,
+  HR_HIGH 5799 ms — unchanged).
+- **QNX**: `make -f Makefile.qnx` clean rebuild (after sourcing
+  `qnxsdp-env.sh`), zero warnings, 6 QNX ELF binaries.
+- **Guest smoke** (`warmup_test.py`, two boots): all 16 checks true
+  — autostart, streaming, `kill dsp` → supervisor restart with no
+  spurious alarm in the 20 s rejoin window, `vfib 10` raised and
+  cleared exactly 10.0 s apart, cold boot with no alarm.
+- **Latency spot check** (anchor-interpolation upper-bound method,
+  TCG; two sets run because the first brady set sat close to its
+  budget): VFib set 1 median **1833 ms** / max 1999 ms, set 2
+  median **1605 ms** / max 1987 ms (combined n=8 median 1757 ms,
+  max 1999 ms; budget ≤ 4 s — PASS). Bradycardia set 1 median
+  **7653 ms** / max 7962 ms (PASS), confirmatory set 2 median
+  **7574 ms** / max **8064 ms** — one run 64 ms over the 8000 ms
+  upper-bound line; combined n=8 median 7653 ms, max 8064 ms,
+  7/8 runs within budget. **Localization — emulation variance,
+  not a regression:** no source or binary change since the
+  2026-11-25 HR fix (host deterministic HR_LOW latency still
+  6999 ms; guest audit logs contain exactly the 8 expected raises
+  per set, nothing spurious); today's brady medians sit at the
+  high end of the historical TCG envelope (2026-12-01:
+  7628/7905; 2026-12-10: 6886/6954) with ~700 ms within-set
+  spread from beat-phase alignment at the rhythm switch; and the
+  reported figures are upper bounds (true latency up to ~0.3 s
+  lower per LATENCY-REPORT), so the 8064 ms run's true latency is
+  ≲ 7.76 s. The submitted campaign numbers (2026-11-25 brady
+  median 7269 ms / max 7693 ms, n=5) stand unchanged; no
+  threshold, persistence, or submitted text/number was changed.
+  Flagged to the owner with the old/new numbers side by side:
+  keep the submission as-is (recommended) or order an extra full
+  re-measurement before the deadline.
+- **Fix this round**: README demo duration corrected
+  ("2 min 11 s" → "1 min 32 s", stale after the v2 mp4 replaced
+  the original; the draft's duration was already corrected in
+  `4d88a24`). No production code changed.
+- Evidence: `~/workspace/qnx/custom-image/logs/periodic-2026-12-13-*`
+  (warmup, both spot-check sets + `latency-s*` segments); run log
   `~/workspace/goals/5/hidden_files/qnx/periodic-check-log.md`.
 
 ## Periodic check 2026-12-04 — all green, no changes
